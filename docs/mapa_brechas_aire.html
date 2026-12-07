@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_e53c00d92edcb19c99ef7ba61891bf80 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_e53c00d92edcb19c99ef7ba61891bf80" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_e53c00d92edcb19c99ef7ba61891bf80 = L.map(
+                "map_e53c00d92edcb19c99ef7ba61891bf80",
+                {
+                    center: [-9.19, -75.0152],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1325b38dde3a2014d49fd3e510d092aa = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 16,
+  "maxNativeZoom": 16,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1325b38dde3a2014d49fd3e510d092aa.addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+            var circle_marker_665f65d0d11796c34ad720dc628435e4 = L.circleMarker(
+                [-10.681239378999976, -76.25531775099995],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_d4e35490083aef576c33ef56e49bc596 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_4149b8ed755c60f4ac5938f7f9235f39 = $(`<div id="html_4149b8ed755c60f4ac5938f7f9235f39" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> PASCO<br><b>Capital:</b> CERRO DE PASCO<br><b>Distancia a estacion OEFA:</b> 1.64 km<br><b>Estacion mas cercana:</b> PASCO PASCO PARAGSHA<br><b>Estado:</b> Cobertura cercana (<=10 km)</div>`)[0];
+                popup_d4e35490083aef576c33ef56e49bc596.setContent(html_4149b8ed755c60f4ac5938f7f9235f39);
+            
+        
+
+        circle_marker_665f65d0d11796c34ad720dc628435e4.bindPopup(popup_d4e35490083aef576c33ef56e49bc596)
+        ;
+
+        
+    
+    
+            var circle_marker_f34ca9a93f57d6c26b2c1a38e1b2dd45 = L.circleMarker(
+                [-12.596755858999927, -69.18490234399997],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_17e6bdbdc86c4a333c1c8e7d7e65c065 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_2aa3b62a0917af2697d040a015370c24 = $(`<div id="html_2aa3b62a0917af2697d040a015370c24" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> MADRE DE DIOS<br><b>Capital:</b> PUERTO MALDONADO<br><b>Distancia a estacion OEFA:</b> 342.81 km<br><b>Estacion mas cercana:</b> CUSCO CHUMBIVILCAS CCAPACMARCA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_17e6bdbdc86c4a333c1c8e7d7e65c065.setContent(html_2aa3b62a0917af2697d040a015370c24);
+            
+        
+
+        circle_marker_f34ca9a93f57d6c26b2c1a38e1b2dd45.bindPopup(popup_17e6bdbdc86c4a333c1c8e7d7e65c065)
+        ;
+
+        
+    
+    
+            var circle_marker_8e9684912224d52d3eb986f4b3ebff53 = L.circleMarker(
+                [-13.159888671999964, -74.22394531299994],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_c58961d74feabb719b56c20f5d001256 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f721c298228279cd40552ddd6f23c22a = $(`<div id="html_f721c298228279cd40552ddd6f23c22a" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> AYACUCHO<br><b>Capital:</b> AYACUCHO<br><b>Distancia a estacion OEFA:</b> 217.02 km<br><b>Estacion mas cercana:</b> ICA PISCO TUPAC AMARU<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_c58961d74feabb719b56c20f5d001256.setContent(html_f721c298228279cd40552ddd6f23c22a);
+            
+        
+
+        circle_marker_8e9684912224d52d3eb986f4b3ebff53.bindPopup(popup_c58961d74feabb719b56c20f5d001256)
+        ;
+
+        
+    
+    
+            var circle_marker_c8965ab94f388b660e877c4c0be64ff1 = L.circleMarker(
+                [-13.635444173999929, -72.88303053399994],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_cef158d16d9c71d80c7a5ccb49ffca95 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_7e0f1fc736800db34e4cadb0c2a631d5 = $(`<div id="html_7e0f1fc736800db34e4cadb0c2a631d5" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> APURIMAC<br><b>Capital:</b> ABANCAY<br><b>Distancia a estacion OEFA:</b> 71.16 km<br><b>Estacion mas cercana:</b> APURIMAC COTABAMBAS CC HUANCUIRE<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_cef158d16d9c71d80c7a5ccb49ffca95.setContent(html_7e0f1fc736800db34e4cadb0c2a631d5);
+            
+        
+
+        circle_marker_c8965ab94f388b660e877c4c0be64ff1.bindPopup(popup_cef158d16d9c71d80c7a5ccb49ffca95)
+        ;
+
+        
+    
+    
+            var circle_marker_27ed0011d7d6f1f87eefbf169ee48716 = L.circleMarker(
+                [-13.516231473999936, -71.97685513399995],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_6bc810e97532f289db143048d50da5fd = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_337e80ebcb2e7691e454fca1ad98466c = $(`<div id="html_337e80ebcb2e7691e454fca1ad98466c" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> CUSCO<br><b>Capital:</b> CUSCO<br><b>Distancia a estacion OEFA:</b> 54.82 km<br><b>Estacion mas cercana:</b> CUSCO CHUMBIVILCAS CCAPACMARCA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_6bc810e97532f289db143048d50da5fd.setContent(html_337e80ebcb2e7691e454fca1ad98466c);
+            
+        
+
+        circle_marker_27ed0011d7d6f1f87eefbf169ee48716.bindPopup(popup_6bc810e97532f289db143048d50da5fd)
+        ;
+
+        
+    
+    
+            var circle_marker_43b58ab924485554597f7a3c5b61f180 = L.circleMarker(
+                [-14.070048827999926, -75.72548242199997],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_3967556917ee4d5874977f19ed54ea66 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_0ac952f01d4d5e616a250b3130dbeaa2 = $(`<div id="html_0ac952f01d4d5e616a250b3130dbeaa2" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> ICA<br><b>Capital:</b> ICA<br><b>Distancia a estacion OEFA:</b> 51.98 km<br><b>Estacion mas cercana:</b> ICA PISCO PARACAS<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_3967556917ee4d5874977f19ed54ea66.setContent(html_0ac952f01d4d5e616a250b3130dbeaa2);
+            
+        
+
+        circle_marker_43b58ab924485554597f7a3c5b61f180.bindPopup(popup_3967556917ee4d5874977f19ed54ea66)
+        ;
+
+        
+    
+    
+            var circle_marker_e711798fcc11c82b69539fc010a7c225 = L.circleMarker(
+                [-15.839197265999928, -70.02916601599998],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_d26e77eca1c8ab1d28cc9c5f6786b891 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f48d3c7869226fa131d13bcb4d5b1ebb = $(`<div id="html_f48d3c7869226fa131d13bcb4d5b1ebb" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> PUNO<br><b>Capital:</b> PUNO<br><b>Distancia a estacion OEFA:</b> 156.32 km<br><b>Estacion mas cercana:</b> MOQUEGUA MARISCAL NIETO ALTO TALA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_d26e77eca1c8ab1d28cc9c5f6786b891.setContent(html_f48d3c7869226fa131d13bcb4d5b1ebb);
+            
+        
+
+        circle_marker_e711798fcc11c82b69539fc010a7c225.bindPopup(popup_d26e77eca1c8ab1d28cc9c5f6786b891)
+        ;
+
+        
+    
+    
+            var circle_marker_8085f6322180661bb0c799108443e78b = L.circleMarker(
+                [-16.398077925999928, -71.53614840499995],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_21fd26b868ede6883bd6b1a4e794b8d2 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ab457c634921f206923a32bde179af70 = $(`<div id="html_ab457c634921f206923a32bde179af70" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> AREQUIPA<br><b>Capital:</b> AREQUIPA<br><b>Distancia a estacion OEFA:</b> 10.12 km<br><b>Estacion mas cercana:</b> AREQUIPA AREQUIPA SOCABAYA<br><b>Estado:</b> Cobertura media (10-50 km)</div>`)[0];
+                popup_21fd26b868ede6883bd6b1a4e794b8d2.setContent(html_ab457c634921f206923a32bde179af70);
+            
+        
+
+        circle_marker_8085f6322180661bb0c799108443e78b.bindPopup(popup_21fd26b868ede6883bd6b1a4e794b8d2)
+        ;
+
+        
+    
+    
+            var circle_marker_ff294f8f3f1687a5d2b10f6b0b2a3f24 = L.circleMarker(
+                [-18.01373928299995, -70.25302639199998],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_c635894b607317bf229427fda33c52e0 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_606a1fafc524a1ce7f7e09ef128ab0f4 = $(`<div id="html_606a1fafc524a1ce7f7e09ef128ab0f4" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> TACNA<br><b>Capital:</b> TACNA<br><b>Distancia a estacion OEFA:</b> 1.17 km<br><b>Estacion mas cercana:</b> TACNA TACNA GORE TACNA<br><b>Estado:</b> Cobertura cercana (<=10 km)</div>`)[0];
+                popup_c635894b607317bf229427fda33c52e0.setContent(html_606a1fafc524a1ce7f7e09ef128ab0f4);
+            
+        
+
+        circle_marker_ff294f8f3f1687a5d2b10f6b0b2a3f24.bindPopup(popup_c635894b607317bf229427fda33c52e0)
+        ;
+
+        
+    
+    
+            var circle_marker_520530f6b43a977fd12b4b222f528799 = L.circleMarker(
+                [-9.531656249999967, -77.52699218699996],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_6bb7d26c67796cc1f2fa0b925a273323 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_217d646a1e87ad25ffb46dd7210b898f = $(`<div id="html_217d646a1e87ad25ffb46dd7210b898f" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> ANCASH<br><b>Capital:</b> HUARÁZ<br><b>Distancia a estacion OEFA:</b> 48.69 km<br><b>Estacion mas cercana:</b> ANCASH HUARI JUPROG<br><b>Estado:</b> Cobertura media (10-50 km)</div>`)[0];
+                popup_6bb7d26c67796cc1f2fa0b925a273323.setContent(html_217d646a1e87ad25ffb46dd7210b898f);
+            
+        
+
+        circle_marker_520530f6b43a977fd12b4b222f528799.bindPopup(popup_6bb7d26c67796cc1f2fa0b925a273323)
+        ;
+
+        
+    
+    
+            var circle_marker_946502421a80628fd93004b636096945 = L.circleMarker(
+                [-9.927171874999942, -76.24238867199995],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_7416c66094bfa72997706ccc9c68110c = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_db35fd03da927c9e8e8c7fce8b4a1d80 = $(`<div id="html_db35fd03da927c9e8e8c7fce8b4a1d80" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> HUANUCO<br><b>Capital:</b> HUÁNUCO<br><b>Distancia a estacion OEFA:</b> 83.27 km<br><b>Estacion mas cercana:</b> PASCO PASCO PARAGSHA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_7416c66094bfa72997706ccc9c68110c.setContent(html_db35fd03da927c9e8e8c7fce8b4a1d80);
+            
+        
+
+        circle_marker_946502421a80628fd93004b636096945.bindPopup(popup_7416c66094bfa72997706ccc9c68110c)
+        ;
+
+        
+    
+    
+            var circle_marker_a6ca6aa3233e3f176c31db700fb56495 = L.circleMarker(
+                [-8.111791031999928, -79.02510527399994],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_cd23d1041dc9bd33e1c32fe2be0c62e1 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_168f61e09f29c7f5cc1b4be9e5f291db = $(`<div id="html_168f61e09f29c7f5cc1b4be9e5f291db" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> LA LIBERTAD<br><b>Capital:</b> TRUJILLO<br><b>Distancia a estacion OEFA:</b> 8.81 km<br><b>Estacion mas cercana:</b> LA LIBERTAD TRUJILLO ALTO MOCHE 01<br><b>Estado:</b> Cobertura cercana (<=10 km)</div>`)[0];
+                popup_cd23d1041dc9bd33e1c32fe2be0c62e1.setContent(html_168f61e09f29c7f5cc1b4be9e5f291db);
+            
+        
+
+        circle_marker_a6ca6aa3233e3f176c31db700fb56495.bindPopup(popup_cd23d1041dc9bd33e1c32fe2be0c62e1)
+        ;
+
+        
+    
+    
+            var circle_marker_0db0603c8cf23020fdeecce8e179568a = L.circleMarker(
+                [-8.37880634499993, -74.53067146999996],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_71a62fe610249d4b36861a8141b4a3d2 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d4fb8a57d2e3519c0974f5fed3a609c8 = $(`<div id="html_d4fb8a57d2e3519c0974f5fed3a609c8" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> UCAYALI<br><b>Capital:</b> PUCALLPA<br><b>Distancia a estacion OEFA:</b> 1.33 km<br><b>Estacion mas cercana:</b> UCAYALI CORONEL PORTILLO CARBONERAS PUCALLPA<br><b>Estado:</b> Cobertura cercana (<=10 km)</div>`)[0];
+                popup_71a62fe610249d4b36861a8141b4a3d2.setContent(html_d4fb8a57d2e3519c0974f5fed3a609c8);
+            
+        
+
+        circle_marker_0db0603c8cf23020fdeecce8e179568a.bindPopup(popup_71a62fe610249d4b36861a8141b4a3d2)
+        ;
+
+        
+    
+    
+            var circle_marker_bae376cf8069d943dd5225b09bd7482f = L.circleMarker(
+                [-7.157259873999976, -78.51815539899997],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_7911b9f7421b9f37a39f25b0dbd8f658 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d26829774dae5128e145b68f8ff8f2ec = $(`<div id="html_d26829774dae5128e145b68f8ff8f2ec" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> CAJAMARCA<br><b>Capital:</b> CAJAMARCA<br><b>Distancia a estacion OEFA:</b> 97.09 km<br><b>Estacion mas cercana:</b> LA LIBERTAD ASCOPE ROMA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_7911b9f7421b9f37a39f25b0dbd8f658.setContent(html_d26829774dae5128e145b68f8ff8f2ec);
+            
+        
+
+        circle_marker_bae376cf8069d943dd5225b09bd7482f.bindPopup(popup_7911b9f7421b9f37a39f25b0dbd8f658)
+        ;
+
+        
+    
+    
+            var circle_marker_56aab35891101cfd1367d8c90a7e7dd9 = L.circleMarker(
+                [-6.773029296999937, -79.83714648399996],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_cb091794dee5ad4f06202f8fcd47f38c = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_4adc7743672bbba600ba2ef84d9005c1 = $(`<div id="html_4adc7743672bbba600ba2ef84d9005c1" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> LAMBAYEQUE<br><b>Capital:</b> CHICLAYO<br><b>Distancia a estacion OEFA:</b> 129.47 km<br><b>Estacion mas cercana:</b> LA LIBERTAD ASCOPE CASA GRANDE<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_cb091794dee5ad4f06202f8fcd47f38c.setContent(html_4adc7743672bbba600ba2ef84d9005c1);
+            
+        
+
+        circle_marker_56aab35891101cfd1367d8c90a7e7dd9.bindPopup(popup_cb091794dee5ad4f06202f8fcd47f38c)
+        ;
+
+        
+    
+    
+            var circle_marker_d3f2e15ce5ec6fd6d54f4f35e6707e02 = L.circleMarker(
+                [-6.22936914099995, -77.87425195299994],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_8769a854ba460632c3c4af49cc3ca853 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_11f332eb8c93622b35f1033e9c6082a6 = $(`<div id="html_11f332eb8c93622b35f1033e9c6082a6" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> AMAZONAS<br><b>Capital:</b> CHACHAPOYAS<br><b>Distancia a estacion OEFA:</b> 221.31 km<br><b>Estacion mas cercana:</b> LA LIBERTAD ASCOPE ROMA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_8769a854ba460632c3c4af49cc3ca853.setContent(html_11f332eb8c93622b35f1033e9c6082a6);
+            
+        
+
+        circle_marker_d3f2e15ce5ec6fd6d54f4f35e6707e02.bindPopup(popup_8769a854ba460632c3c4af49cc3ca853)
+        ;
+
+        
+    
+    
+            var circle_marker_32f0fbb1595ee721b8d6754d460f15f1 = L.circleMarker(
+                [-6.032530121999969, -76.97229323899995],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_6446cb377832262e6396cf211709daea = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f80856ff5116886ddafe669ac8201fc9 = $(`<div id="html_f80856ff5116886ddafe669ac8201fc9" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> SAN MARTIN<br><b>Capital:</b> MOYOBAMBA<br><b>Distancia a estacion OEFA:</b> 308.11 km<br><b>Estacion mas cercana:</b> LA LIBERTAD ASCOPE ROMA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_6446cb377832262e6396cf211709daea.setContent(html_f80856ff5116886ddafe669ac8201fc9);
+            
+        
+
+        circle_marker_32f0fbb1595ee721b8d6754d460f15f1.bindPopup(popup_6446cb377832262e6396cf211709daea)
+        ;
+
+        
+    
+    
+            var circle_marker_2a3ff54637a20d3dc66cad5bb001eb58 = L.circleMarker(
+                [-5.195322265999948, -80.62701367199998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_281465dc67bd28574369dbeff72aee6d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_70b1fc2675eebb1d94c47d35941160f7 = $(`<div id="html_70b1fc2675eebb1d94c47d35941160f7" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> PIURA<br><b>Capital:</b> PIURA<br><b>Distancia a estacion OEFA:</b> 40.17 km<br><b>Estacion mas cercana:</b> PIURA PAITA MACACARA<br><b>Estado:</b> Cobertura media (10-50 km)</div>`)[0];
+                popup_281465dc67bd28574369dbeff72aee6d.setContent(html_70b1fc2675eebb1d94c47d35941160f7);
+            
+        
+
+        circle_marker_2a3ff54637a20d3dc66cad5bb001eb58.bindPopup(popup_281465dc67bd28574369dbeff72aee6d)
+        ;
+
+        
+    
+    
+            var circle_marker_b6efa15e8a32cf1b40015f0f241ac4f9 = L.circleMarker(
+                [-3.749269530999925, -73.25946289099994],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_d90b0ab4caa565eea140479d9e12f656 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_34381cb32b72ba1788a114985703235e = $(`<div id="html_34381cb32b72ba1788a114985703235e" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> LORETO<br><b>Capital:</b> IQUITOS<br><b>Distancia a estacion OEFA:</b> 532.76 km<br><b>Estacion mas cercana:</b> UCAYALI CORONEL PORTILLO CARBONERAS PUCALLPA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_d90b0ab4caa565eea140479d9e12f656.setContent(html_34381cb32b72ba1788a114985703235e);
+            
+        
+
+        circle_marker_b6efa15e8a32cf1b40015f0f241ac4f9.bindPopup(popup_d90b0ab4caa565eea140479d9e12f656)
+        ;
+
+        
+    
+    
+            var circle_marker_142f0578e523b3c11bc3cbc9e19cea64 = L.circleMarker(
+                [-3.5685712439999406, -80.45367519599995],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_b356df5018f22e1f4b640457d867f457 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d45df2f1b434d47d484104d273d9da75 = $(`<div id="html_d45df2f1b434d47d484104d273d9da75" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> TUMBES<br><b>Capital:</b> TUMBES<br><b>Distancia a estacion OEFA:</b> 144.54 km<br><b>Estacion mas cercana:</b> PIURA TALARA TALARA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_b356df5018f22e1f4b640457d867f457.setContent(html_d45df2f1b434d47d484104d273d9da75);
+            
+        
+
+        circle_marker_142f0578e523b3c11bc3cbc9e19cea64.bindPopup(popup_b356df5018f22e1f4b640457d867f457)
+        ;
+
+        
+    
+    
+            var circle_marker_e3dbdd91208de0e56191eabbf3d24ead = L.circleMarker(
+                [-12.070998130999952, -75.20668789199993],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_3fd54fee4ade56162ace3cfa41c75c4a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d73f7fd300fc4b9fc105866763ffdc8b = $(`<div id="html_d73f7fd300fc4b9fc105866763ffdc8b" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> JUNIN<br><b>Capital:</b> HUANCAYO<br><b>Distancia a estacion OEFA:</b> 97.28 km<br><b>Estacion mas cercana:</b> JUNIN YAULI LA OROYA<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_3fd54fee4ade56162ace3cfa41c75c4a.setContent(html_d73f7fd300fc4b9fc105866763ffdc8b);
+            
+        
+
+        circle_marker_e3dbdd91208de0e56191eabbf3d24ead.bindPopup(popup_3fd54fee4ade56162ace3cfa41c75c4a)
+        ;
+
+        
+    
+    
+            var circle_marker_2fd49ccc930e415f31bf9e193b7847cc = L.circleMarker(
+                [-12.051530214999955, -77.03187863799997],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_48f639aa95255b4ca50502ffca1c9668 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_3cb2dadc81c9c6a2e708b4f575dcbc08 = $(`<div id="html_3cb2dadc81c9c6a2e708b4f575dcbc08" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> LIMA<br><b>Capital:</b> LIMA<br><b>Distancia a estacion OEFA:</b> 11.18 km<br><b>Estacion mas cercana:</b> LIMA LURIGANCHO CHOSICA SANTA MARIA HUACHIPA<br><b>Estado:</b> Cobertura media (10-50 km)</div>`)[0];
+                popup_48f639aa95255b4ca50502ffca1c9668.setContent(html_3cb2dadc81c9c6a2e708b4f575dcbc08);
+            
+        
+
+        circle_marker_2fd49ccc930e415f31bf9e193b7847cc.bindPopup(popup_48f639aa95255b4ca50502ffca1c9668)
+        ;
+
+        
+    
+    
+            var circle_marker_db8f1c3f716545ebe70799f3a0402ef9 = L.circleMarker(
+                [-12.787757812999928, -74.97321679699996],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_047fc6af5f0d6bf620852496e040b76e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_613329f15c7db56cd43624d819a0ab57 = $(`<div id="html_613329f15c7db56cd43624d819a0ab57" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> HUANCAVELICA<br><b>Capital:</b> HUANCAVELICA<br><b>Distancia a estacion OEFA:</b> 163.6 km<br><b>Estacion mas cercana:</b> ICA PISCO TUPAC AMARU<br><b>Estado:</b> Vacío crítico (>50 km)</div>`)[0];
+                popup_047fc6af5f0d6bf620852496e040b76e.setContent(html_613329f15c7db56cd43624d819a0ab57);
+            
+        
+
+        circle_marker_db8f1c3f716545ebe70799f3a0402ef9.bindPopup(popup_047fc6af5f0d6bf620852496e040b76e)
+        ;
+
+        
+    
+    
+            var circle_marker_997b778b8f9bd3dee56751de2961467e = L.circleMarker(
+                [-12.047523470999977, -77.11477973299998],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_e0013a99d5e95dcbdc93f38ab86b56e9 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b4345bac18119c861b6dbc8199c55e93 = $(`<div id="html_b4345bac18119c861b6dbc8199c55e93" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> LIMA<br><b>Capital:</b> PROV. CONSTITUCIONAL CALLAO<br><b>Distancia a estacion OEFA:</b> 12.57 km<br><b>Estacion mas cercana:</b> LIMA Y CALLAO INCENDIO<br><b>Estado:</b> Cobertura media (10-50 km)</div>`)[0];
+                popup_e0013a99d5e95dcbdc93f38ab86b56e9.setContent(html_b4345bac18119c861b6dbc8199c55e93);
+            
+        
+
+        circle_marker_997b778b8f9bd3dee56751de2961467e.bindPopup(popup_e0013a99d5e95dcbdc93f38ab86b56e9)
+        ;
+
+        
+    
+    
+            var circle_marker_a153df453107ab9b7f635ad5e8b358e1 = L.circleMarker(
+                [-17.194554687999982, -70.93449414099996],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_e53c00d92edcb19c99ef7ba61891bf80);
+        
+    
+        var popup_4bfc274ff45507b870f87bf5d008abcb = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_87239b9ef77c93f33fc31c6cba0184c1 = $(`<div id="html_87239b9ef77c93f33fc31c6cba0184c1" style="width: 100.0%; height: 100.0%;"><b>Departamento:</b> MOQUEGUA<br><b>Capital:</b> MOQUEGUA<br><b>Distancia a estacion OEFA:</b> 29.59 km<br><b>Estacion mas cercana:</b> MOQUEGUA MARISCAL NIETO ALTO TALA<br><b>Estado:</b> Cobertura media (10-50 km)</div>`)[0];
+                popup_4bfc274ff45507b870f87bf5d008abcb.setContent(html_87239b9ef77c93f33fc31c6cba0184c1);
+            
+        
+
+        circle_marker_a153df453107ab9b7f635ad5e8b358e1.bindPopup(popup_4bfc274ff45507b870f87bf5d008abcb)
+        ;
+
+        
+    
+</script>
+</html>
