@@ -177,9 +177,15 @@ La IA generativa se utilizó como **asistente técnico**. El equipo revisó, eje
 
 **Recomendaciones**
 
-- Priorizar la evaluación de nuevas estaciones o puntos de monitoreo en los departamentos con brecha crítica, empezando por Loreto, Madre de Dios y San Martín.
-- Repetir el análisis periódicamente, ya que los resultados dependen de las capas publicadas por OEFA e IGN/IDEP.
-- Incorporar en una siguiente etapa otras redes (por ejemplo, SENAMHI) y datos de niveles de contaminación para complementar el criterio de distancia.
+1. Fortalecer la cobertura de la red de monitoreo: Se recomienda priorizar la evaluación e instalación de nuevas estaciones de monitoreo de calidad del aire en los departamentos que presentan mayores brechas de cobertura, especialmente Loreto, Madre de Dios y San Martín. Esto permitiría reducir las distancias entre los centros urbanos y los puntos de vigilancia ambiental.
+
+2. Actualizar periódicamente la información: Es conveniente ejecutar nuevamente el proceso de extracción y análisis de datos de manera periódica, con el propósito de mantener actualizada la información sobre la distribución de las estaciones de monitoreo y detectar posibles cambios en la cobertura territorial.
+
+3. Integrar nuevas fuentes de información: Para obtener un diagnóstico más completo de la vigilancia de la calidad del aire en el Perú, se recomienda incorporar información de otras instituciones y redes de monitoreo, como SENAMHI, además de las estaciones administradas por OEFA. Esto permitiría ampliar el alcance del análisis y obtener una visión más representativa de la cobertura nacional.
+
+4. Complementar el análisis espacial con indicadores ambientales: En futuras versiones del proyecto, sería conveniente incorporar mediciones de contaminantes atmosféricos, como material particulado (PM2.5 y PM10), dióxido de nitrógeno (NO₂) y otros indicadores de calidad del aire. De esta manera, no solo se identificarían las zonas alejadas de las estaciones, sino también aquellas que requieren mayor atención por sus condiciones ambientales.
+
+5. Utilizar los resultados como herramienta de planificación: Se recomienda aprovechar las tablas estadísticas, los gráficos y el mapa interactivo como instrumentos de apoyo para identificar zonas prioritarias y orientar futuras decisiones relacionadas con la ampliación y distribución de la infraestructura de monitoreo ambiental.
 
 ---
 
