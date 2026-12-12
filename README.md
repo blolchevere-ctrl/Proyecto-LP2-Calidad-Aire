@@ -167,6 +167,18 @@ La IA generativa se utilizó como **asistente técnico**. El equipo revisó, eje
 
 ---
 
+## . Limitaciones
+
+1. Alcance de las fuentes de información: El análisis utiliza únicamente las estaciones de monitoreo publicadas en las capas consultadas del OEFA y los centros poblados obtenidos del IGN/IDEP. Por ello, pueden existir otras estaciones pertenecientes a diferentes instituciones que no estén consideradas en los resultados.
+
+2. Distancia geográfica como indicador de cobertura: El cálculo mediante la fórmula de Haversine determina la distancia en línea recta entre las capitales departamentales y la estación OEFA más cercana. Sin embargo, no considera las características del terreno, las vías de acceso, las condiciones geográficas ni la distribución real de la población.
+
+3. Umbral de clasificación establecido por el equipo: El valor de 50 km utilizado para identificar una brecha crítica corresponde a un criterio definido para este proyecto con fines de análisis comparativo. No representa un límite establecido por una normativa ambiental ni garantiza que una estación ubicada a menor distancia proporcione una cobertura adecuada.
+
+4. Dependencia de la disponibilidad y actualización de los servicios web: Los resultados están sujetos a la información publicada por OEFA e IGN/IDEP al momento de realizar las consultas. Cualquier modificación, actualización, eliminación de registros o interrupción de los servicios ArcGIS REST podría afectar la extracción y los resultados del procesamiento.
+
+5. Ausencia de mediciones directas de contaminación: El proyecto evalúa la distribución geográfica de las estaciones de monitoreo, pero no analiza las concentraciones de contaminantes atmosféricos ni determina los niveles de exposición de la población. Por tanto, una mayor distancia a una estación no implica necesariamente una mayor contaminación ambiental.
+
 ## 8. Conclusiones
 
 1. **Existe una brecha territorial marcada en la vigilancia del aire.** Con el criterio de distancia mínima mayor a 50 km a una estación OEFA, el análisis permite señalar con claridad los departamentos con cobertura insuficiente.
@@ -188,15 +200,3 @@ La IA generativa se utilizó como **asistente técnico**. El equipo revisó, eje
 5. Utilizar los resultados como herramienta de planificación: Se recomienda aprovechar las tablas estadísticas, los gráficos y el mapa interactivo como instrumentos de apoyo para identificar zonas prioritarias y orientar futuras decisiones relacionadas con la ampliación y distribución de la infraestructura de monitoreo ambiental.
 
 ---
-
-## 9. Limitaciones
-
-1. Alcance de las fuentes de información: El análisis utiliza únicamente las estaciones de monitoreo publicadas en las capas consultadas del OEFA y los centros poblados obtenidos del IGN/IDEP. Por ello, pueden existir otras estaciones pertenecientes a diferentes instituciones que no estén consideradas en los resultados.
-
-2. Distancia geográfica como indicador de cobertura: El cálculo mediante la fórmula de Haversine determina la distancia en línea recta entre las capitales departamentales y la estación OEFA más cercana. Sin embargo, no considera las características del terreno, las vías de acceso, las condiciones geográficas ni la distribución real de la población.
-
-3. Umbral de clasificación establecido por el equipo: El valor de 50 km utilizado para identificar una brecha crítica corresponde a un criterio definido para este proyecto con fines de análisis comparativo. No representa un límite establecido por una normativa ambiental ni garantiza que una estación ubicada a menor distancia proporcione una cobertura adecuada.
-
-4. Dependencia de la disponibilidad y actualización de los servicios web: Los resultados están sujetos a la información publicada por OEFA e IGN/IDEP al momento de realizar las consultas. Cualquier modificación, actualización, eliminación de registros o interrupción de los servicios ArcGIS REST podría afectar la extracción y los resultados del procesamiento.
-
-5. Ausencia de mediciones directas de contaminación: El proyecto evalúa la distribución geográfica de las estaciones de monitoreo, pero no analiza las concentraciones de contaminantes atmosféricos ni determina los niveles de exposición de la población. Por tanto, una mayor distancia a una estación no implica necesariamente una mayor contaminación ambiental.
